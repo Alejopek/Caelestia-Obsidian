@@ -488,3 +488,14 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
   background: transparent !important;
   border: 0;
 }
+
+/* Align the ribbon toggle to the center of the floating tab header. */
+body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button {
+  top: calc(var(--ca-gap) + 2px);
+}
+/* Fade scrolling files into the explorer controls above them. */
+body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-files-container {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
+  padding-top: 18px;
+}
