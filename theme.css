@@ -402,7 +402,7 @@ body.is-mobile .workspace-drawer .workspace-drawer-tab-options:not(.is-collapsed
   z-index: 1;
   background: var(--mobile-sidebar-background);
 }
-body.is-mobile .workspace-drawer .workspace-drawer-tab-options-list,
+body.is-mobile .workspace-drawer .workspace-drawer-tab-options-list { z-index: 2; }
 body.is-mobile .workspace-drawer .workspace-drawer-tab-select { position: relative; z-index: 2; }
 body.is-phone .workspace-drawer-tab-options-list { margin: 0 0 var(--touch-size-m); }
 body.is-phone .workspace-drawer-tab-select { height: 100%; }
