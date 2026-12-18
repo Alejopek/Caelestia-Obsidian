@@ -482,3 +482,9 @@ body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .mod-root .workspac
   width: 0;
   pointer-events: none;
 }
+
+/* Obsidian paints a titlebar plate above the ribbon, behind its toggle. */
+body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
+  background: transparent !important;
+  border: 0;
+}
