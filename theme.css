@@ -3,7 +3,7 @@ body.theme-dark, body.theme-light {
   color-scheme: dark;
   --ca-gap: clamp(6px, .65vw, 12px);
   --ca-radius: 16px;
-  --ca-panel: rgb(8 6 9 / 84%);
+  --ca-panel: rgb(8 6 9 / 72%);
   --ca-blur: blur(22px) saturate(125%);
   --ca-edge: 1px solid rgb(239 226 237 / 11%);
   --ca-ease: cubic-bezier(.2,.8,.2,1);
@@ -104,7 +104,7 @@ body:not(.is-mobile) :is(.app-container,.horizontal-main-container,.workspace,
 }
 body:not(.is-mobile) .workspace {
   padding: calc(var(--ca-gap) / 2);
-  background: rgb(4 3 4 / 22%) !important;
+  background: transparent !important;
 }
 body:not(.is-mobile) :is(.workspace-tab-header-container,.workspace-tab-container,
 .workspace-sidedock-vault-profile,.side-dock-actions) {
@@ -392,3 +392,39 @@ body.is-phone .workspace-drawer-tab-options { margin-inline: var(--safe-area-ins
 body.is-phone .workspace-drawer-tab-options.is-collapsed { margin-right: calc(var(--safe-area-inset-side) + var(--touch-size-m)); }
 body.is-phone .workspace-drawer-tab-select .workspace-tab-header-inner { justify-content: flex-start; background: transparent; }
 body.is-phone .workspace-drawer-tab-select .workspace-tab-header-inner-title { flex: unset; width: auto; }
+
+/* A full opaque layer keeps the expanded mobile tab picker legible. */
+body.is-mobile .workspace-drawer { --vault-profile-order: -1; --mobile-sidebar-background: #0b080b; }
+body.is-mobile .workspace-drawer .workspace-drawer-tab-options:not(.is-collapsed)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--mobile-sidebar-background);
+}
+body.is-mobile .workspace-drawer .workspace-drawer-tab-options-list,
+body.is-mobile .workspace-drawer .workspace-drawer-tab-select { position: relative; z-index: 2; }
+body.is-phone .workspace-drawer-tab-options-list { margin: 0 0 var(--touch-size-m); }
+body.is-phone .workspace-drawer-tab-select { height: 100%; }
+body.is-mobile .workspace-drawer-header { flex-shrink: 0; }
+/* Embedded content keeps its text, but hides tag links and scrollbars. */
+.markdown-embed :is(a.tag, .cm-hashtag) { display: none; }
+.markdown-embed :is(.markdown-embed-content, .markdown-preview-view, .markdown-preview-sizer) { scrollbar-width: none; }
+.markdown-embed ::-webkit-scrollbar { display: none; }
+/* Center the status indicators and reveal a subtle backdrop on hover. */
+body:not(.is-mobile) .status-bar {
+  right: 50%;
+  transform: translateX(50%);
+  transform-origin: bottom center;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  margin: 0 0 var(--ca-gap);
+}
+body:not(.is-mobile) .status-bar:not(:hover):not(:focus-within) { transform: translateX(50%) scale(.8); }
+body:not(.is-mobile) .status-bar:hover, body:not(.is-mobile) .status-bar:focus-within {
+  background: radial-gradient(ellipse at center bottom, var(--background-primary), transparent 75%);
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.is-mobile) .status-bar:not(:hover):not(:focus-within) { transform: translateX(50%) !important; }
+}
