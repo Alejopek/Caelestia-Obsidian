@@ -428,3 +428,44 @@ body:not(.is-mobile) .status-bar:hover, body:not(.is-mobile) .status-bar:focus-w
 @media (prefers-reduced-motion: reduce) {
   body:not(.is-mobile) .status-bar:not(:hover):not(:focus-within) { transform: translateX(50%) !important; }
 }
+
+/* Keep the Android tab selector above the system navigation area. */
+body.is-phone .workspace-drawer-tab-options {
+  margin-bottom: max(var(--safe-area-inset-bottom, 0px), 24px);
+}
+body.is-phone .workspace-drawer-header-icon {
+  bottom: calc(max(var(--safe-area-inset-bottom, 0px), 24px) + var(--touch-size-m));
+}
+/* A readable status surface even over notes or bright wallpapers. */
+body:not(.is-mobile) .status-bar {
+  background: rgb(8 6 9 / 92%);
+  border: 1px solid rgb(239 226 237 / 14%);
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: var(--text-normal);
+}
+body:not(.is-mobile) .status-bar:not(:hover):not(:focus-within) { opacity: .85; }
+body:not(.is-mobile) .status-bar:hover,
+body:not(.is-mobile) .status-bar:focus-within { background: rgb(8 6 9 / 96%); }
+/* Slightly wider ribbon, with independent floating sidebar toggles. */
+body:not(.is-mobile).show-ribbon { --ribbon-width: 52px; }
+body:not(.is-mobile) .workspace-ribbon .side-dock-actions { padding: 8px 6px; }
+body:not(.is-mobile) .sidebar-toggle-button {
+  background: transparent !important;
+  border: 0;
+  padding: 5px;
+  z-index: 5;
+}
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ca-panel);
+  border: var(--ca-edge);
+  box-shadow: 0 3px 10px #0004;
+}
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .sidebar-toggle-button.mod-left,
+body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
+  visibility: hidden;
+  pointer-events: none;
+}
