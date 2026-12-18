@@ -499,3 +499,7 @@ body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-files-contai
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
   padding-top: 18px;
 }
+body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button {
+  top: calc(var(--ca-gap) + 3px);
+  inset-inline-start: 6px;
+}
