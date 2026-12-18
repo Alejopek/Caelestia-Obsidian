@@ -3,7 +3,8 @@ body.theme-dark, body.theme-light {
   color-scheme: dark;
   --ca-gap: clamp(6px, .65vw, 12px);
   --ca-radius: 16px;
-  --ca-panel: rgb(8 6 9 / 91%);
+  --ca-panel: rgb(8 6 9 / 84%);
+  --ca-blur: blur(22px) saturate(125%);
   --ca-edge: 1px solid rgb(239 226 237 / 11%);
   --ca-ease: cubic-bezier(.2,.8,.2,1);
   --color-base-00: #080609;
@@ -111,7 +112,19 @@ body:not(.is-mobile) :is(.workspace-tab-header-container,.workspace-tab-containe
   border: var(--ca-edge) !important;
   border-radius: var(--ca-radius);
   background: var(--ca-panel) !important;
+  backdrop-filter: var(--ca-blur);
   box-shadow: 0 3px 10px #0002;
+}
+/* The vault footer sits outside the inset tab group. */
+body:not(.is-mobile) .mod-left-split .workspace-sidedock-vault-profile {
+  box-sizing: border-box;
+  align-self: stretch;
+  width: auto;
+  min-width: 0;
+  margin-inline-end: calc(1.5 * var(--ca-gap));
+}
+.workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  min-width: 0;
 }
 body:not(.is-mobile) .workspace-tab-container { overflow: hidden; }
 body:not(.is-mobile) .workspace-tab-header-container {
@@ -152,14 +165,19 @@ body .clickable-icon.is-active, body button.mod-cta {
   --icon-color: var(--text-on-accent);
 }
 body :is(.menu,.suggestion-container,.prompt,.modal,.popover.hover-popover) {
-  background: #100c11fa;
+  background: #100c11e6;
+  backdrop-filter: var(--ca-blur);
   border: var(--ca-edge);
   box-shadow: 0 12px 38px #0007;
   border-radius: var(--ca-radius);
 }
 body .popover.hover-popover .workspace-leaf { background: var(--background-primary) !important; }
 body :is(.menu-item,.suggestion-item) { border-radius: 8px; }
-body :focus-visible { outline: 2px solid var(--text-accent); outline-offset: -2px; }
+body :is(button, a, input, select, .clickable-icon, [role="button"]):focus-visible { outline: 2px solid var(--text-accent); outline-offset: -2px; }
+
+.nav-files-container .nav-folder-title > :is(.nav-folder-collapse-indicator, .collapse-icon) {
+  display: none;
+}
 
 /* One tint per top-level branch, including nested files and guides. */
 .nav-files-container > div > .nav-folder {
@@ -238,7 +256,6 @@ body.is-mobile {
   .nav-folder:not(.is-collapsed) > .nav-folder-children {
     animation: ca-open 210ms var(--ca-ease);
   }
-  .nav-folder-collapse-indicator svg { transition: transform 200ms var(--ca-ease); }
   :is(.clickable-icon,button,.tag):active { scale: .94; }
   @media (hover: hover) {
     .clickable-icon:hover { scale: 1.07; }
@@ -246,6 +263,6 @@ body.is-mobile {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  body { --ca-panel: #080609; }
+  body.theme-dark, body.theme-light { --ca-panel: #080609; --ca-blur: none; }
   body:not(.is-mobile) .workspace { background: #211b22 !important; }
 }
