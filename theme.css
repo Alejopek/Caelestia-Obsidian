@@ -121,7 +121,7 @@ body:not(.is-mobile) .mod-left-split .workspace-sidedock-vault-profile {
   align-self: stretch;
   width: auto;
   min-width: 0;
-  margin-inline-end: calc(1.5 * var(--ca-gap));
+  margin-inline: calc(var(--ca-gap) / 2);
 }
 .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
   min-width: 0;
@@ -144,6 +144,37 @@ body:not(.is-mobile) .workspace-tab-header {
 body:not(.is-mobile) .workspace-tab-header.is-active {
   background: var(--tab-background-active);
   box-shadow: inset 0 0 0 1px #debbe326;
+}
+/* Note tabs, excluding stacked panes and side dock icons. */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) {
+  --tab-width: 176px;
+  --tab-divider-color: transparent;
+  --tab-text-color-focused-active: var(--text-accent);
+  --tab-text-color-active: var(--text-accent);
+}
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  gap: 5px;
+  align-items: center;
+  margin: 0;
+  padding: 4px 1px;
+}
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  height: 32px;
+  max-width: var(--tab-width);
+  padding-inline: 3px;
+  border-radius: 11px;
+}
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  background: color-mix(in srgb, var(--text-accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-accent) 25%, transparent);
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+.mod-root .workspace-tab-header-inner-close-button {
+  border-radius: 50%;
+  background: var(--background-modifier-hover);
 }
 body:not(.is-mobile) .workspace-ribbon { border: none; padding-inline: 0; }
 body:not(.is-mobile) .side-dock-actions { padding: 6px 3px; gap: 4px; }
@@ -175,8 +206,46 @@ body .popover.hover-popover .workspace-leaf { background: var(--background-prima
 body :is(.menu-item,.suggestion-item) { border-radius: 8px; }
 body :is(button, a, input, select, .clickable-icon, [role="button"]):focus-visible { outline: 2px solid var(--text-accent); outline-offset: -2px; }
 
-.nav-files-container .nav-folder-title > :is(.nav-folder-collapse-indicator, .collapse-icon) {
-  display: none;
+/* Collapse to a row of dots without moving the files below. */
+@media (hover: hover) and (pointer: fine) {
+  body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-header {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 4px;
+    --ca-tool-size: 32px;
+    --ca-tool-gap: 5px;
+    --ca-tool-scale: 1;
+    --ca-tool-bg: transparent;
+  }
+  body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-header:not(:hover):not(:focus-within) {
+    --ca-tool-size: 5px;
+    --ca-tool-gap: 4px;
+    --ca-tool-scale: 0;
+    --ca-tool-bg: color-mix(in srgb, var(--text-accent) 32%, transparent);
+  }
+  body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-header .nav-buttons-container {
+    gap: var(--ca-tool-gap);
+    align-items: center;
+  }
+  body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-header .nav-buttons-container .nav-action-button {
+    width: var(--ca-tool-size);
+    height: var(--ca-tool-size);
+    min-width: 0;
+    padding: 0;
+    border-radius: 10px;
+  }
+  body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-header:not(:hover):not(:focus-within) .nav-action-button {
+    background-color: var(--ca-tool-bg);
+  }
+  body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-header .nav-action-button svg { scale: var(--ca-tool-scale); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-header .nav-buttons-container .nav-action-button {
+    transition: width 240ms var(--ca-ease), height 240ms var(--ca-ease), background-color 160ms ease;
+  }
+  body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-header .nav-action-button svg { transition: scale 210ms var(--ca-ease); }
+  .nav-folder-collapse-indicator svg { transition: transform 180ms var(--ca-ease); }
 }
 
 /* One tint per top-level branch, including nested files and guides. */
