@@ -467,7 +467,7 @@ body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button .clickable-icon {
   border: var(--ca-edge);
   box-shadow: 0 3px 10px #0004;
 }
-body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .sidebar-toggle-button.mod-left,
+body:not(.is-mobile) .workspace:not(.is-left-sidedock-open) .workspace-tabs .sidebar-toggle-button.mod-left,
 body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right {
   display: none !important;
 }
@@ -491,7 +491,7 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
 
 /* Align the ribbon toggle to the center of the floating tab header. */
 body:not(.is-mobile) .workspace-ribbon .sidebar-toggle-button {
-  top: calc(var(--ca-gap) + 2px);
+  top: calc(var(--ca-gap) - 1px);
 }
 /* Fade scrolling files into the explorer controls above them. */
 body:not(.is-mobile) .mod-sidedock [data-type="file-explorer"] .nav-files-container {
