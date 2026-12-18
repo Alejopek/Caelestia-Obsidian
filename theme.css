@@ -1,0 +1,251 @@
+/* Caelestia · tonal spot / hard dark */
+body.theme-dark, body.theme-light {
+  color-scheme: dark;
+  --ca-gap: clamp(6px, .65vw, 12px);
+  --ca-radius: 16px;
+  --ca-panel: rgb(8 6 9 / 91%);
+  --ca-edge: 1px solid rgb(239 226 237 / 11%);
+  --ca-ease: cubic-bezier(.2,.8,.2,1);
+  --color-base-00: #080609;
+  --color-base-05: #0b080b;
+  --color-base-10: #0e090e;
+  --color-base-20: #171217;
+  --color-base-25: #211b22;
+  --color-base-30: #302831;
+  --color-base-35: #443945;
+  --color-base-40: #594d5a;
+  --color-base-50: #7c727c;
+  --color-base-60: #a498a4;
+  --color-base-70: #c6bac6;
+  --color-base-100: #efe2ed;
+  --background-primary: #080609;
+  --background-secondary: #0b080b;
+  --background-primary-alt: #110d12;
+  --background-secondary-alt: #040304;
+  --background-modifier-border: #2c242d;
+  --background-modifier-hover: #efe2ed14;
+  --background-modifier-active-hover: #debbe32b;
+  --background-modifier-form-field: #040304;
+  --text-normal: #efe2ed;
+  --text-muted: #b3a8b2;
+  --text-faint: #998e9a;
+  --text-accent: #debbe3;
+  --text-accent-hover: #ffc9d5;
+  --interactive-accent: #debbe3;
+  --interactive-accent-hover: #edcbf1;
+  --interactive-normal: #211b22;
+  --interactive-hover: #312732;
+  --text-on-accent: #513757;
+  --text-selection: #debbe340;
+  --text-highlight-bg: #ffd87838;
+  --link-color: var(--text-accent);
+  --link-external-color: #91dcd8;
+  --icon-color: var(--text-muted);
+  --icon-color-active: var(--text-accent);
+  --divider-color: transparent;
+  --divider-color-hover: #debbe380;
+  --tab-outline-width: 0px;
+  --tab-background-active: #debbe31c;
+  --tab-text-color-focused-active: #debbe3;
+  --tab-radius-active: 9px;
+  --tab-radius: 9px;
+  --radius-s: 7px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --input-radius: 10px;
+  --modal-radius: 20px;
+  --file-line-width: 76ch;
+  --line-height-normal: 1.65;
+  --inline-title-color: #debbe3;
+  --inline-title-size: 2em;
+  --h1-color: #ff80b9;
+  --h2-color: #ffcb79;
+  --h3-color: #f5ff86;
+  --h4-color: #83fa7b;
+  --h5-color: #72f3e3;
+  --h6-color: #a48aff;
+  --h1-size: 1.75em;
+  --h2-size: 1.55em;
+  --h3-size: 1.38em;
+  --h4-size: 1.22em;
+  --h5-size: 1.12em;
+  --h6-size: 1em;
+  --tag-background: #debbe317;
+  --tag-color: #debbe3;
+  --tag-radius: 2em;
+  --code-background: #18131a;
+  --code-normal: #ffc9d5;
+  --blockquote-border-color: #debbe3;
+  --indentation-guide-color: #efe2ed1f;
+  --nav-item-radius: 7px;
+  --nav-item-padding: 6px 9px;
+  --nav-item-color-active: #efe2ed;
+  --nav-item-background-active: #debbe325;
+  --checkbox-radius: 5px;
+}
+
+.inline-title, .markdown-rendered :is(h1,h2,h3), .cm-header {
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.markdown-rendered :is(pre, img), .callout { border-radius: 12px; }
+.markdown-rendered pre, .callout { border: var(--ca-edge); }
+.markdown-rendered a { text-underline-offset: .18em; }
+.metadata-container { --metadata-label-text-color: var(--text-muted); }
+
+/* Keep the desktop exposed between panes. Leave native drag and resize targets intact. */
+html:has(body:not(.is-mobile)), body:not(.is-mobile),
+body:not(.is-mobile) :is(.app-container,.horizontal-main-container,.workspace,
+.workspace-split,.workspace-tabs,.workspace-ribbon,.workspace-leaf,
+.workspace-leaf-content,.view-content,.view-header,.titlebar,.titlebar-inner,
+.workspace-tab-header-container-inner,.workspace-tab-header-spacer) {
+  background: transparent !important;
+}
+body:not(.is-mobile) .workspace {
+  padding: calc(var(--ca-gap) / 2);
+  background: rgb(4 3 4 / 22%) !important;
+}
+body:not(.is-mobile) :is(.workspace-tab-header-container,.workspace-tab-container,
+.workspace-sidedock-vault-profile,.side-dock-actions) {
+  margin: calc(var(--ca-gap) / 2);
+  border: var(--ca-edge) !important;
+  border-radius: var(--ca-radius);
+  background: var(--ca-panel) !important;
+  box-shadow: 0 3px 10px #0002;
+}
+body:not(.is-mobile) .workspace-tab-container { overflow: hidden; }
+body:not(.is-mobile) .workspace-tab-header-container {
+  padding-inline: 6px;
+  align-items: center;
+  min-height: 42px;
+}
+body:not(.is-mobile) .workspace-tab-header-container-inner {
+  margin-block: 0;
+  padding-block: 4px;
+}
+body:not(.is-mobile) .workspace-tab-header {
+  border-radius: 9px;
+  box-shadow: none;
+}
+.workspace-tab-header::before, .workspace-tab-header::after { display: none; }
+body:not(.is-mobile) .workspace-tab-header.is-active {
+  background: var(--tab-background-active);
+  box-shadow: inset 0 0 0 1px #debbe326;
+}
+body:not(.is-mobile) .workspace-ribbon { border: none; padding-inline: 0; }
+body:not(.is-mobile) .side-dock-actions { padding: 6px 3px; gap: 4px; }
+body:not(.is-mobile) .status-bar {
+  margin: 0 var(--ca-gap) var(--ca-gap) 0;
+  border: var(--ca-edge);
+  border-radius: 12px;
+  background: #110d12f5;
+  color: var(--text-muted);
+  padding: 4px 10px;
+}
+body:not(.is-mobile) .mod-root .view-content:is(.markdown-source-view,.markdown-reading-view) {
+  padding-bottom: 28px;
+}
+body .clickable-icon { border-radius: 9px; }
+body .clickable-icon.is-active, body button.mod-cta {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  --icon-color: var(--text-on-accent);
+}
+body :is(.menu,.suggestion-container,.prompt,.modal,.popover.hover-popover) {
+  background: #100c11fa;
+  border: var(--ca-edge);
+  box-shadow: 0 12px 38px #0007;
+  border-radius: var(--ca-radius);
+}
+body .popover.hover-popover .workspace-leaf { background: var(--background-primary) !important; }
+body :is(.menu-item,.suggestion-item) { border-radius: 8px; }
+body :focus-visible { outline: 2px solid var(--text-accent); outline-offset: -2px; }
+
+/* One tint per top-level branch, including nested files and guides. */
+.nav-files-container > div > .nav-folder {
+  --branch: #ff8476;
+  --nav-item-color: var(--branch);
+  --nav-item-color-hover: var(--branch);
+  --nav-item-color-active: var(--branch);
+  --nav-item-background-active: color-mix(in srgb, var(--branch) 18%, transparent);
+  --indentation-guide-color: color-mix(in srgb, var(--branch) 22%, transparent);
+  margin: 4px 2px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--branch) 62%, transparent);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--branch) 9%, transparent);
+}
+.nav-files-container > div > :nth-child(8n+2 of .nav-folder) { --branch: #ffa354; }
+.nav-files-container > div > :nth-child(8n+3 of .nav-folder) { --branch: #f6c752; }
+.nav-files-container > div > :nth-child(8n+4 of .nav-folder) { --branch: #c7cb59; }
+.nav-files-container > div > :nth-child(8n+5 of .nav-folder) { --branch: #96cd91; }
+.nav-files-container > div > :nth-child(8n+6 of .nav-folder) { --branch: #80c6be; }
+.nav-files-container > div > :nth-child(8n+7 of .nav-folder) { --branch: #e493ac; }
+.nav-files-container > div > :nth-child(8n+8 of .nav-folder) { --branch: #b59aef; }
+.nav-files-container > div > .nav-folder :is(.nav-folder-title,.nav-file-title,.collapse-icon) {
+  color: var(--branch);
+}
+.nav-files-container > div > .nav-folder > .nav-folder-title { font-weight: 600; }
+.nav-files-container .nav-file-title.is-active {
+  box-shadow: inset 3px 0 var(--branch, var(--text-accent));
+}
+
+/* Mobile drawers already slide over the note. Give them an opaque backing. */
+body.is-mobile {
+  --ca-gap: 6px;
+  --ca-radius: 14px;
+  --nav-item-padding: 10px 12px;
+  --input-height: 42px;
+  --file-margins: 18px;
+  --inline-title-size: 1.72em;
+  background: #1b131d;
+}
+.is-mobile :is(.workspace,.workspace-split.mod-root) { background: transparent; }
+.is-mobile .mod-root .workspace-tab-container {
+  margin: 4px var(--ca-gap);
+  border: var(--ca-edge);
+  border-radius: var(--ca-radius);
+  background: var(--ca-panel);
+  overflow: hidden;
+}
+.is-mobile :is(.mobile-navbar,.mobile-toolbar,.view-header) {
+  background: var(--background-secondary);
+  border-radius: var(--ca-radius);
+  border: var(--ca-edge);
+}
+.is-mobile .workspace-drawer { background: #0b080b; }
+.is-mobile :is(.nav-folder-title,.nav-file-title,.menu-item) { min-height: 44px; }
+.is-mobile :is(.mobile-navbar,.mobile-toolbar) .clickable-icon { min-height: 42px; }
+@media (max-width: 720px) {
+  body { --file-margins: 16px; --h1-size: 1.55em; --h2-size: 1.38em; }
+  .inline-title { overflow-wrap: anywhere; }
+  body:not(.is-mobile) .status-bar { max-width: 90vw; }
+}
+
+@keyframes ca-open {
+  from { opacity: 0; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.clickable-icon,button,.workspace-tab-header,.nav-folder-title,.nav-file-title,
+      .menu-item,.suggestion-item,.tag,.status-bar-item,.checkbox-container) {
+    transition: background-color 180ms var(--ca-ease), color 150ms ease,
+                scale 160ms var(--ca-ease), box-shadow 200ms ease;
+  }
+  :is(.menu,.suggestion-container,.prompt,.modal,.notice,.hover-popover) {
+    animation: ca-open 190ms var(--ca-ease);
+  }
+  .nav-folder:not(.is-collapsed) > .nav-folder-children {
+    animation: ca-open 210ms var(--ca-ease);
+  }
+  .nav-folder-collapse-indicator svg { transition: transform 200ms var(--ca-ease); }
+  :is(.clickable-icon,button,.tag):active { scale: .94; }
+  @media (hover: hover) {
+    .clickable-icon:hover { scale: 1.07; }
+    button.mod-cta:hover { box-shadow: 0 3px 14px #debbe329; }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body { --ca-panel: #080609; }
+  body:not(.is-mobile) .workspace { background: #211b22 !important; }
+}

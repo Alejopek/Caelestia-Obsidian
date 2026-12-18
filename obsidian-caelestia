@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+root=$(dirname "$(realpath "$0")")
+flags=()
+file="${XDG_CONFIG_HOME:-$HOME/.config}/obsidian/user-flags.conf"
+if [[ -f "$file" ]]; then
+  while read -r -a line; do
+    [[ ${line[0]:-} == \#* ]] || flags+=("${line[@]}")
+  done < "$file"
+fi
+exec electron43 "$root/linux" "${flags[@]}" "$@"
